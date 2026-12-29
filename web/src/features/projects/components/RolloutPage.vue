@@ -452,8 +452,8 @@ const stepIcon: Record<string, string> = {
                   class="flex gap-1.5"
                   :class="c.met ? 'text-ok' : 'text-text-muted'"
                 >
-                  <span aria-hidden="true">{{ c.met ? '✓' : '·' }}</span
-                  >{{ c.label }}<span class="sr-only">{{ c.met ? ', met' : ', not met' }}</span>
+                  <span aria-hidden="true">{{ c.met ? '✓' : '·' }}</span>{{ c.label
+                  }}<span class="sr-only">{{ c.met ? ', met' : ', not met' }}</span>
                 </li>
               </ul>
             </li>

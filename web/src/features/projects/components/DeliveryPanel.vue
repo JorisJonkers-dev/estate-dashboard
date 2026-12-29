@@ -22,8 +22,7 @@ defineProps<{ project: string; facts: DeliveryFacts }>()
       <dd class="m-0" :class="toneText[facts.fetched.tone]">{{ facts.fetched.word }}</dd>
       <dt class="text-text-muted">Applied</dt>
       <dd class="m-0">
-        <span :class="toneText[facts.applied.tone]">{{ facts.applied.word }}</span
-        ><template v-if="facts.after.length"
+        <span :class="toneText[facts.applied.tone]">{{ facts.applied.word }}</span><template v-if="facts.after.length"
           >, after <span class="font-mono text-sm">{{ facts.after.join(', ') }}</span></template
         >
       </dd>
