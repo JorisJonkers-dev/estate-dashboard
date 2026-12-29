@@ -10,3 +10,6 @@ strictDepBuilds: true
 allowBuilds:
   '@scarf/scarf': false # telemetry, not a build step
   vue-demi: true # selects the Vue 3 entry for @tanstack/vue-query
+minimumReleaseAgeExclude:
+  # Renovate security update: vite@8.3.7
+  - vite@8.3.7
