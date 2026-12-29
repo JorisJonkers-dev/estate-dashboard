@@ -65,6 +65,7 @@ func (a *Alertmanager) do(ctx context.Context, method, path string, body any, wa
 		}
 		reader = bytes.NewReader(encoded)
 	}
+	//nolint:gosec // every path is a constant of this file, and Expire escapes the id it adds
 	req, err := http.NewRequestWithContext(ctx, method, a.base.JoinPath(path).String(), reader)
 	if err != nil {
 		return err
@@ -160,7 +161,7 @@ func (a *Alertmanager) Silence(ctx context.Context, r domain.SilenceRequest) (st
 
 // Expire implements domain.Alertmanager.
 func (a *Alertmanager) Expire(ctx context.Context, id string) error {
-	if err := a.do(ctx, http.MethodDelete, "/api/v2/silence/"+id, nil, http.StatusOK, nil); err != nil {
+	if err := a.do(ctx, http.MethodDelete, "/api/v2/silence/"+url.PathEscape(id), nil, http.StatusOK, nil); err != nil {
 		return fmt.Errorf("alertmanager: expire silence %s: %w", id, err)
 	}
 	return nil
