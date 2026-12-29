@@ -81,7 +81,7 @@ func (e *Estate) do(ctx context.Context, method, path string, query url.Values, 
 		}
 		reader = bytes.NewReader(encoded)
 	}
-	u := e.api.JoinPath(path)
+	u := e.api.JoinPath(path) //nolint:gosec // paths hold configured repositories, release tags and numbers
 	u.RawQuery = query.Encode()
 	req, err := http.NewRequestWithContext(ctx, method, u.String(), reader)
 	if err != nil {

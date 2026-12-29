@@ -157,6 +157,7 @@ func (e *Estate) readRecord(ctx context.Context, id int64, run *domain.Compositi
 func (e *Estate) download(ctx context.Context, path string) ([]byte, error) {
 	client := *e.client
 	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	//nolint:gosec // the path holds the configured repository and a number
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, e.api.JoinPath(path).String(), nil)
 	if err != nil {
 		return nil, err

@@ -21,10 +21,10 @@ export default defineConfig({
   plugins: [vue(), tailwindcss(), keepDist],
   server: { proxy },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // zod and its jitless switch share a chunk, so the switch runs before any schema is built.
-        manualChunks: (id) => (/node_modules\/zod\/|infrastructure\/jitless\.ts$/.test(id) ? 'zod' : undefined),
+        codeSplitting: { groups: [{ name: 'zod', test: /node_modules\/zod\/|infrastructure\/jitless\.ts$/ }] },
       },
     },
   },

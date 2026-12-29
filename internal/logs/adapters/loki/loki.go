@@ -49,7 +49,7 @@ func New(base string, client *http.Client, now func() time.Time) (*Loki, error) 
 var errStatus = errors.New("loki: unexpected status")
 
 func (l *Loki) get(ctx context.Context, path string, query url.Values, into any) error {
-	u := l.base.JoinPath(path)
+	u := l.base.JoinPath(path) //nolint:gosec // every caller passes a constant path
 	u.RawQuery = query.Encode()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
 	if err != nil {
