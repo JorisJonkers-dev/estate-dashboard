@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.3](https://github.com/JorisJonkers-dev/estate-dashboard/compare/v0.10.2...v0.10.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ci:** cancel superseded runs and skip label events ([#123](https://github.com/JorisJonkers-dev/estate-dashboard/issues/123)) ([bdd65af](https://github.com/JorisJonkers-dev/estate-dashboard/commit/bdd65afdbf614df673916b0190094204d9c9c011))
+* **deps:** update minor and patch dependencies ([#122](https://github.com/JorisJonkers-dev/estate-dashboard/issues/122)) ([ee0697f](https://github.com/JorisJonkers-dev/estate-dashboard/commit/ee0697fddf7eed0f31d813edfbb2caba16c5ea25))
+
 ## [0.10.2](https://github.com/JorisJonkers-dev/estate-dashboard/compare/v0.10.1...v0.10.2) (2026-11-13)
 
 
